@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar-custom">
+  <h1>🧑‍💼 Employee Attrition Prediction System</h1>
+  <div class="nav-links">
+    <a href="/">Predict</a>
+    <a href="/dashboard">Model Dashboard</a>
+  </div>
+</div>
+
+<div class="container-main">
+
+  <div class="card">
+    <h2>Best Model: {{ info.best_model_name }}</h2>
+    <p style="color:#6b7280; margin-top:-8px;">
+      Performance measured on a held-out 20% test set that the model never saw during training.
+    </p>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="value">{{ (info.metrics.accuracy * 100) | round(1) }}%</div>
+        <div class="label">Accuracy</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">{{ (info.metrics.precision * 100) | round(1) }}%</div>
+        <div class="label">Precision</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">{{ (info.metrics.recall * 100) | round(1) }}%</div>
+        <div class="label">Recall</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">{{ (info.metrics.f1_score * 100) | round(1) }}%</div>
+        <div class="label">F1-Score</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">{{ (info.metrics.roc_auc * 100) | round(1) }}%</div>
+        <div class="label">ROC-AUC</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Model Comparison</h2>
+    <p style="color:#6b7280; margin-top:-8px;">
+      Five algorithms were trained and tuned with GridSearchCV; the best one was auto-selected by F1-score.
+    </p>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in info.all_models_metrics %}
+        <tr {% if m.model == info.best_model_name %}style="background:#eef0fb; font-weight:600;"{% endif %}>
+          <td>{{ m.model }}{% if m.model == info.best_model_name %} ⭐{% endif %}</td>
+          <td>{{ (m.accuracy * 100) | round(1) }}%</td>
+          <td>{{ (m.precision * 100) | round(1) }}%</td>
+          <td>{{ (m.recall * 100) | round(1) }}%</td>
+          <td>{{ (m.f1_score * 100) | round(1) }}%</td>
+          <td>{{ (m.roc_auc * 100) | round(1) }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Evaluation Plots</h2>
+    <div class="plots-grid">
+      <div>
+        <p style="text-align:center; font-weight:600; color:#6b7280;">Confusion Matrix</p>
+        <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix">
+      </div>
+      <div>
+        <p style="text-align:center; font-weight:600; color:#6b7280;">ROC Curve</p>
+        <img src="{{ url_for('static', filename='images/roc_curve.png') }}" alt="ROC Curve">
+      </div>
+      <div>
+        <p style="text-align:center; font-weight:600; color:#6b7280;">Feature Importance</p>
+        <img src="{{ url_for('static', filename='images/feature_importance.png') }}" alt="Feature Importance">
+      </div>
+      <div>
+        <p style="text-align:center; font-weight:600; color:#6b7280;">All Models Compared</p>
+        <img src="{{ url_for('static', filename='images/model_comparison.png') }}" alt="Model Comparison">
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Final Year Project &mdash; Employee Attrition Prediction using Machine Learning
+  </div>
+
+</div>
+</body>
+</html>

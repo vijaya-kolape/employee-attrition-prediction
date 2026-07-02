@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar-custom">
+  <h1>🧑‍💼 Employee Attrition Prediction System</h1>
+  <div class="nav-links">
+    <a href="/">Predict</a>
+    <a href="/dashboard">Model Dashboard</a>
+  </div>
+</div>
+
+<div class="container-main">
+
+  <div class="card result-hero">
+    {% if result.risk_level == 'High Risk' %}
+      <div class="result-badge badge-high">⚠️ {{ result.risk_level }}</div>
+    {% elif result.risk_level == 'Medium Risk' %}
+      <div class="result-badge badge-medium">🟠 {{ result.risk_level }}</div>
+    {% else %}
+      <div class="result-badge badge-low">✅ {{ result.risk_level }}</div>
+    {% endif %}
+
+    <h2 style="margin-bottom:4px;">
+      Predicted Attrition: <strong>{{ result.prediction }}</strong>
+    </h2>
+    <p style="color:#6b7280;">Model used: {{ model_name }}</p>
+
+    <div style="max-width:500px; margin:0 auto;">
+      <div class="probability-bar-bg">
+        <div class="probability-bar-fill"
+             style="width:{{ result.probability }}%; background:
+             {% if result.risk_level == 'High Risk' %}#dc2626
+             {% elif result.risk_level == 'Medium Risk' %}#d97706
+             {% else %}#16a34a{% endif %};">
+          {{ result.probability }}%
+        </div>
+      </div>
+      <p style="color:#6b7280; font-size:0.9rem;">Probability of leaving the company</p>
+    </div>
+
+    <a href="/" class="btn btn-secondary" style="margin-top:10px;">← Predict Another Employee</a>
+  </div>
+
+  <div class="card">
+    <h2>Employee Profile Submitted</h2>
+    <div class="info-grid">
+      <div class="info-item"><span>Age</span>{{ record.Age }}</div>
+      <div class="info-item"><span>Department</span>{{ record.Department }}</div>
+      <div class="info-item"><span>Job Role</span>{{ record.JobRole }}</div>
+      <div class="info-item"><span>Monthly Income</span>{{ record.MonthlyIncome }}</div>
+      <div class="info-item"><span>OverTime</span>{{ record.OverTime }}</div>
+      <div class="info-item"><span>Job Satisfaction</span>{{ record.JobSatisfaction }}/4</div>
+      <div class="info-item"><span>Work Life Balance</span>{{ record.WorkLifeBalance }}/4</div>
+      <div class="info-item"><span>Years At Company</span>{{ record.YearsAtCompany }}</div>
+      <div class="info-item"><span>Distance From Home</span>{{ record.DistanceFromHome }} km</div>
+      <div class="info-item"><span>Business Travel</span>{{ record.BusinessTravel }}</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Final Year Project &mdash; Employee Attrition Prediction using Machine Learning
+  </div>
+
+</div>
+</body>
+</html>

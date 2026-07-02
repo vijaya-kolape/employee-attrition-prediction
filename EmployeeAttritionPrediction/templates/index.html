@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Attrition Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar-custom">
+  <h1>🧑‍💼 Employee Attrition Prediction System</h1>
+  <div class="nav-links">
+    <a href="/">Predict</a>
+    <a href="/dashboard">Model Dashboard</a>
+  </div>
+</div>
+
+<div class="container-main">
+
+  <div class="card">
+    <h2>Predict Employee Attrition Risk</h2>
+    <p style="color:#6b7280; margin-top:-8px;">
+      Fill in the employee details below. The model currently deployed is
+      <strong>{{ model_name }}</strong>, trained on historical HR data.
+    </p>
+
+    <form action="/predict" method="POST">
+      <div class="form-grid">
+
+        <div class="section-title">Personal Details</div>
+
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" name="Age" min="18" max="60" required value="30">
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <select name="Gender" required>
+            {% for g in genders %}<option value="{{ g }}">{{ g }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Marital Status</label>
+          <select name="MaritalStatus" required>
+            {% for m in marital_statuses %}<option value="{{ m }}">{{ m }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Education Level (1-5)</label>
+          <input type="number" name="Education" min="1" max="5" required value="3">
+        </div>
+
+        <div class="form-group">
+          <label>Education Field</label>
+          <select name="EducationField" required>
+            {% for e in education_fields %}<option value="{{ e }}">{{ e }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="section-title">Job Details</div>
+
+        <div class="form-group">
+          <label>Department</label>
+          <select name="Department" required>
+            {% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Job Role</label>
+          <select name="JobRole" required>
+            {% for j in job_roles %}<option value="{{ j }}">{{ j }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Job Level (1-5)</label>
+          <input type="number" name="JobLevel" min="1" max="5" required value="2">
+        </div>
+
+        <div class="form-group">
+          <label>Monthly Income (₹ / $)</label>
+          <input type="number" name="MonthlyIncome" min="1000" required value="5000">
+        </div>
+
+        <div class="form-group">
+          <label>Distance From Home (km)</label>
+          <input type="number" name="DistanceFromHome" min="0" required value="8">
+        </div>
+
+        <div class="form-group">
+          <label>Business Travel</label>
+          <select name="BusinessTravel" required>
+            {% for t in travel_options %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>OverTime</label>
+          <select name="OverTime" required>
+            {% for o in overtime_options %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Stock Option Level (0-3)</label>
+          <input type="number" name="StockOptionLevel" min="0" max="3" required value="1">
+        </div>
+
+        <div class="section-title">Experience</div>
+
+        <div class="form-group">
+          <label>Total Working Years</label>
+          <input type="number" name="TotalWorkingYears" min="0" required value="6">
+        </div>
+
+        <div class="form-group">
+          <label>Years At Company</label>
+          <input type="number" name="YearsAtCompany" min="0" required value="3">
+        </div>
+
+        <div class="form-group">
+          <label>Years In Current Role</label>
+          <input type="number" name="YearsInCurrentRole" min="0" value="2">
+        </div>
+
+        <div class="form-group">
+          <label>Years Since Last Promotion</label>
+          <input type="number" name="YearsSinceLastPromotion" min="0" value="1">
+        </div>
+
+        <div class="form-group">
+          <label>Years With Current Manager</label>
+          <input type="number" name="YearsWithCurrManager" min="0" value="2">
+        </div>
+
+        <div class="form-group">
+          <label>Number of Companies Worked</label>
+          <input type="number" name="NumCompaniesWorked" min="0" required value="2">
+        </div>
+
+        <div class="form-group">
+          <label>Training Times Last Year</label>
+          <input type="number" name="TrainingTimesLastYear" min="0" max="6" value="2">
+        </div>
+
+        <div class="section-title">Satisfaction &amp; Performance</div>
+
+        <div class="form-group">
+          <label>Job Involvement (1-4)</label>
+          <input type="number" name="JobInvolvement" min="1" max="4" required value="3">
+        </div>
+
+        <div class="form-group">
+          <label>Job Satisfaction (1-4)</label>
+          <input type="number" name="JobSatisfaction" min="1" max="4" required value="3">
+        </div>
+
+        <div class="form-group">
+          <label>Environment Satisfaction (1-4)</label>
+          <input type="number" name="EnvironmentSatisfaction" min="1" max="4" required value="3">
+        </div>
+
+        <div class="form-group">
+          <label>Relationship Satisfaction (1-4)</label>
+          <input type="number" name="RelationshipSatisfaction" min="1" max="4" value="3">
+        </div>
+
+        <div class="form-group">
+          <label>Work Life Balance (1-4)</label>
+          <input type="number" name="WorkLifeBalance" min="1" max="4" required value="3">
+        </div>
+
+        <div class="form-group">
+          <label>Performance Rating (3-4)</label>
+          <input type="number" name="PerformanceRating" min="3" max="4" value="3">
+        </div>
+
+        <div class="section-title">Compensation (Optional - defaults provided)</div>
+
+        <div class="form-group">
+          <label>Daily Rate</label>
+          <input type="number" name="DailyRate" value="800">
+        </div>
+
+        <div class="form-group">
+          <label>Hourly Rate</label>
+          <input type="number" name="HourlyRate" value="65">
+        </div>
+
+        <div class="form-group">
+          <label>Monthly Rate</label>
+          <input type="number" name="MonthlyRate" value="14000">
+        </div>
+
+        <div class="form-group">
+          <label>Percent Salary Hike (%)</label>
+          <input type="number" name="PercentSalaryHike" value="15">
+        </div>
+
+      </div>
+
+      <div style="margin-top:26px; text-align:center;">
+        <button type="submit" class="btn">🔍 Predict Attrition Risk</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="footer-note">
+    Final Year Project &mdash; Employee Attrition Prediction using Machine Learning
+  </div>
+
+</div>
+</body>
+</html>

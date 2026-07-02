@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "Employee Attrition Prediction",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.analysis.extraPaths": ["./src"]
+  }
+}
